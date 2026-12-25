@@ -101,7 +101,7 @@ if (status === 'paid') { /* fulfil once */ }</code></pre>
 <p><code>POST /payments/:id/quotes</code></p>
 <pre><code>{ "method": "usdc-sol", "refund_address": "customer's own Solana address" }</code></pre>
 <p>For <code>zec</code>, leave out <code>refund_address</code>. The response is the payment with a <code>quote</code> that has <code>send_amount</code>, <code>pay_to</code>, <code>payment_uri</code>, <code>qr_svg</code> and <code>expires_at</code>. Rates hold for up to 15 minutes. To read a quote again, call <code>GET /payments/:id?quote=:quote_id</code>.</p>
-<p>SOL and USDC quotes are for an exact ZEC payout. A deposit that is too small, or too late, is refunded by NEAR Intents. Any excess goes back to the refund address.</p>
+<p>SOL and USDC quotes are for an exact ZEC payout. A deposit that is too small, or too late, is refunded by NEAR Intents, which can take about 3 days. Any excess goes back to the refund address.</p>
 <p><code>POST /payments/:id/sent</code> records that the customer says they sent ZEC. It is a claim, not a verification.</p>
 <h2 id="merchant">Merchant actions</h2>
 <p>Both need the manage token.</p>

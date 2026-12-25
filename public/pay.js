@@ -27,7 +27,7 @@ function render() {
   const failed = p.attempts.find((a) => ['refunded', 'failed', 'incomplete'].includes(a.state));
   if (p.status === 'open') text = failed?.state === 'refunded' ? 'The last attempt was refunded to your address. You can try again.'
     : failed?.state === 'failed' ? 'The last swap failed. Check your refund address before you try again.'
-    : failed ? 'You sent less than the quoted amount. NEAR Intents refunds it after the quote closes, unless you send the rest first.'
+    : failed ? 'You sent less than the quoted amount. NEAR Intents will refund it to your address, which can take about 3 days.'
     : `Pay before ${when(p.expires_at)}.`;
   if (p.status === 'underpaid') text = p.remaining_zec ? `Send ${p.remaining_zec} ZEC more to the same address.` : 'The rest is confirming.';
   if (p.status === 'paid') text = SETTLED[p.settled_by];

@@ -260,8 +260,8 @@ export async function act(env: Env, p: Payment, action: 'sent' | 'confirm' | 'ca
   } else if (action === 'confirm') {
     r = await env.DB.prepare("UPDATE payments SET status = 'paid', settled_by = 'merchant', sealed = NULL, scan_until = NULL, closed_at = ? WHERE id = ? AND status IN ('open','awaiting_merchant','underpaid','review','expired')").bind(t, p.id).run();
   } else {
-    const live = (await quotesOf(env, p.id)).some((q) => q.method !== 'zec' && LIVE.includes(q.state) && q.deadline > t);
-    if (live) return fail(409, 'quote_live', 'A cross-chain quote is still open for this payment. Cancel after it expires.');
+    const live = (await quotesOf(env, p.id)).some((q) => q.method !== 'zec' && (q.state === 'processing' || (LIVE.includes(q.state) && q.expires_at + 30 * 60 > t)));
+    if (live) return fail(409, 'quote_live', 'A cross-chain quote is still open for this payment. Cancel 30 minutes after it expires.');
     r = await env.DB.prepare("UPDATE payments SET status = 'cancelled', sealed = NULL, scan_until = NULL, closed_at = ? WHERE id = ? AND status IN ('open','awaiting_merchant','expired')").bind(t, p.id).run();
   }
   if (r.meta.changes !== 1) return fail(409, 'invalid_state', `This is not possible while the payment is ${p.status}`);
@@ -325,13 +325,14 @@ export async function tick(env: Env) {
   const run = async (name: string, f: () => Promise<unknown>) => { try { await f(); } catch (e) { console.error(name, (e as Error).message); } };
   await run('scan main', () => scanNetwork(env, 'main'));
   await run('scan test', () => scanNetwork(env, 'test'));
+  // 1Click keeps deposit addresses open for days, so old unused quotes are checked every 10 minutes.
   await run('swaps', async () => {
-    const live = (await env.DB.prepare("SELECT * FROM quotes WHERE method != 'zec' AND state IN ('pending','processing','incomplete') ORDER BY checked_at LIMIT 40").all<Quote>()).results;
+    const live = (await env.DB.prepare("SELECT * FROM quotes WHERE method != 'zec' AND state IN ('pending','processing','incomplete') AND (expires_at > ? OR state = 'processing' OR checked_at < ?) ORDER BY checked_at LIMIT 40").bind(t - 3600, t - 600).all<Quote>()).results;
     for (let i = 0; i < live.length; i += 5) await Promise.all(live.slice(i, i + 5).map((q) => refreshSwap(env, q).catch((e) => console.warn('swap status failed:', e.message))));
   });
   await run('retention', () => env.DB.batch([
-    // Unpaid requests that nothing can still settle: erase address and key right away.
-    env.DB.prepare("UPDATE payments SET status = 'expired', sealed = NULL, closed_at = ? WHERE status = 'open' AND expires_at < ? AND scan_until IS NULL AND NOT EXISTS (SELECT 1 FROM quotes q WHERE q.payment_id = payments.id AND q.state IN ('pending','processing','incomplete') AND q.method != 'zec')").bind(t, t),
+    // Unpaid requests: erase the address and key. Swaps settle without them, and are still tracked if money arrives late.
+    env.DB.prepare("UPDATE payments SET status = 'expired', sealed = NULL, closed_at = ? WHERE status = 'open' AND expires_at < ? AND scan_until IS NULL").bind(t, t),
     env.DB.prepare("DELETE FROM payments WHERE (closed_at < ? AND status IN ('paid','review','underpaid')) OR (closed_at < ? AND status IN ('expired','cancelled')) OR (status = 'awaiting_merchant' AND expires_at < ?)").bind(t - KEEP_CLOSED, t - KEEP_UNPAID, t - KEEP_CLOSED),
     env.DB.prepare('DELETE FROM quotes WHERE payment_id NOT IN (SELECT id FROM payments)'),
     env.DB.prepare('DELETE FROM deposits WHERE payment_id NOT IN (SELECT id FROM payments)'),
