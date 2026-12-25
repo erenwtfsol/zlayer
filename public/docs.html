@@ -88,7 +88,7 @@ if (status === 'paid') { /* fulfil once */ }</code></pre>
 <div class="scroll"><table><tbody>
 <tr><td><code>open</code></td><td>Nothing received yet.</td></tr>
 <tr><td><code>processing</code></td><td>A SOL or USDC deposit arrived and the swap is running.</td></tr>
-<tr><td><code>confirming</code></td><td>The full ZEC amount is on chain with fewer than 3 confirmations.</td></tr>
+<tr><td><code>confirming</code></td><td>The full ZEC amount is on chain with fewer than 10 confirmations.</td></tr>
 <tr><td><code>underpaid</code></td><td>Part of the ZEC arrived. The customer can send <code>remaining_zec</code> to the same address, or you can accept it.</td></tr>
 <tr><td><code>awaiting_merchant</code></td><td>The customer says they sent ZEC and there is no viewing key. Check your wallet and confirm.</td></tr>
 <tr><td><code>review</code></td><td>ZEC arrived after the quoted rate or the request expired, or a swap paid out too little. You decide whether to accept it.</td></tr>
@@ -115,7 +115,7 @@ if (status === 'paid') { /* fulfil once */ }</code></pre>
 <p>Use a testnet address (<code>utest1…</code>) and, if you like, a testnet key (<code>uivktest1…</code>). The payment then runs on Zcash testnet with free coins. SOL and USDC are mainnet only, because NEAR Intents has no testnet.</p>
 <h2 id="verify">Verification</h2>
 <p>With a viewing key, zlayer derives a new Orchard address for each payment. Every minute it downloads compact Zcash blocks and tries to decrypt each Orchard and Ironwood output with the key. The note commitment is recomputed locally, so the data provider can’t alter an amount or recipient. It could withhold blocks, or make some up, because zlayer does not validate proof of work. For large amounts, check your own wallet too.</p>
-<p>Detection usually takes 1 to 3 minutes, then 3 confirmations. Zcash blocks arrive about every 75 seconds.</p>
+<p>Detection usually takes up to 2 minutes. zlayer then waits for 10 confirmations, about 4 minutes in total at one block every 25 seconds.</p>
 <p>The incoming key covers the whole Zcash account, since Zcash has no key for a single address. That is why we ask for a separate account, keep only the Orchard part, and erase it when the payment closes.</p>
 <h2 id="limits">What stays public</h2>
 <ul>

@@ -46,7 +46,7 @@ export const SETTLED = {
 export const STATUS = {
   open: ['', 'Waiting for payment', '', 'Nothing received yet.'],
   processing: ['live', 'Payment received, converting', 'NEAR Intents is converting your payment to ZEC for the merchant. This usually takes a few minutes.', 'A swap to shielded ZEC is in progress.'],
-  confirming: ['live', 'Payment detected, confirming', 'Waiting for 3 confirmations, about 4 minutes.', 'Waiting for 3 confirmations.'],
+  confirming: ['live', 'Payment detected, confirming', 'Waiting for 10 confirmations, about 4 minutes.', 'Waiting for 10 confirmations, about 4 minutes.'],
   underpaid: ['live', 'Part of the payment arrived', '', 'The customer can still send the rest. You can also accept what arrived.'],
   awaiting_merchant: ['live', 'Waiting for the merchant', 'The merchant will check their wallet and confirm.', 'The customer says they sent ZEC. Check your wallet for it before you mark this as paid.'],
   review: ['bad', 'Payment needs review', 'It arrived after the quote or the request expired. Contact the merchant.', 'Money arrived late, or a swap paid out too little. Check your wallet, then accept it here or refund the customer yourself.'],

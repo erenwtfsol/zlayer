@@ -70,7 +70,7 @@ form,.stack{display:grid;gap:22px}.page form,.page .card{margin-top:30px}
 input[type=text],textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line2);border-radius:7px;padding:11px 12px;font:400 1rem/1.4 Sans,sans-serif}
 input.mono,textarea.mono{font-family:Mono,monospace;font-size:.9rem}textarea{resize:vertical;min-height:74px;word-break:break-all}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:-1px;border-color:transparent}
-.amt{display:flex;gap:10px}.amt input{font-size:1.25rem}
+.amt{display:flex;gap:10px}.amt .seg{align-items:center}.amt input{font-size:1.25rem}
 details summary{cursor:pointer;font-weight:550;font-size:.95rem}details[open] summary{margin-bottom:14px}
 .error{border:1px solid #6d4034;background:#2a1b17;color:#f0b9a9;border-radius:8px;padding:11px 14px;font-size:.93rem}
 .note{border:1px solid var(--line2);border-radius:8px;padding:11px 14px;font-size:.91rem;color:var(--dim)}

@@ -17,7 +17,7 @@ async function getJson(url: string, init: RequestInit = {}): Promise<any> {
 
 // ---- exchange rate ----
 let rate: { usd: number; at: number } | undefined;
-/** Median-free by design: two independent sources must agree within 3%, or no USD quote is issued. */
+/** Two independent sources must agree within 3%, or no USD quote is issued. */
 export async function zecUsd(env: Env): Promise<number> {
   if (rate && Date.now() - rate.at < 30_000) return rate.usd;
   const [a, b] = await Promise.allSettled([
@@ -64,6 +64,7 @@ export async function swapQuote(env: Env, method: SwapMethod, zat: bigint, recip
     if (e.status === 400) {
       let m = ''; try { m = String(JSON.parse(e.body).message ?? ''); } catch {}
       console.warn('1click rejected a quote:', m.slice(0, 200));
+      if (/refundTo/.test(m)) return fail(400, 'invalid_refund_address', `NEAR Intents does not accept that refund address. Enter your own ${s.chain} address.`);
       return fail(422, 'swap_unavailable', /low|small|minimum/i.test(m)
         ? 'This amount is too small for a cross-chain payment. Pay in ZEC instead.'
         : 'No cross-chain quote is available for this payment right now. Try another method or pay in ZEC.');

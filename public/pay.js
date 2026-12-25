@@ -56,7 +56,7 @@ function render() {
     const s = q.expires_at - Date.now() / 1000;
     const left = s > 5400 ? when(q.expires_at) : `${Math.max(1, Math.ceil(s / 60))} min`;
     $('q-info').textContent = q.method === 'zec'
-      ? `${q.usd_per_zec && p.status === 'open' ? `Rate: 1 ZEC = $${Number(q.usd_per_zec).toFixed(2)}. ` : ''}${s > 5400 ? 'Valid until' : 'Valid for'} ${left}.${p.verification === 'viewing_key' ? ' This page updates by itself after the payment is on chain, usually in 1 to 3 minutes.' : ' The merchant confirms receipt.'}`
+      ? `${q.usd_per_zec && p.status === 'open' ? `Rate: 1 ZEC = $${Number(q.usd_per_zec).toFixed(2)}. ` : ''}${s > 5400 ? 'Valid until' : 'Valid for'} ${left}.${p.verification === 'viewing_key' ? ' This page updates by itself after the payment is on chain, usually within 2 minutes.' : ' The merchant confirms receipt.'}`
       : `Send ${q.symbol} on ${q.chain} only. Other tokens or networks may be lost. The merchant receives ${q.merchant_receives_zec} ZEC. Valid for ${left}.`;
     $('sent').hidden = !(q.method === 'zec' && p.verification === 'merchant' && p.status === 'open');
     $('change').hidden = p.status !== 'open' || p.methods.length < 2;

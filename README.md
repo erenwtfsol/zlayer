@@ -8,7 +8,7 @@ Runs on one Cloudflare Worker with static assets, D1, a one-minute cron and rate
 
 | Payment | Who establishes that money arrived | `settled_by` |
 | --- | --- | --- |
-| ZEC with a viewing key | zlayer trial-decrypts compact blocks for a one-time address, then waits for 3 confirmations | `viewing_key` |
+| ZEC with a viewing key | zlayer trial-decrypts compact blocks for a one-time address, then waits for 10 confirmations | `viewing_key` |
 | ZEC without a key | The merchant, from their own wallet | `merchant` |
 | SOL, USDC | NEAR Intents 1Click reports the shielded payout | `near_intents` |
 

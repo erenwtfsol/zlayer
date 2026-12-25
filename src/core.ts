@@ -2,7 +2,7 @@ import { renderSVG } from 'uqr';
 import { type Env, fail, now, parseUnits, formatUnits, centsToZat, random, hex, b64url, seal, unseal, mac, isSolanaAddress, isEvmAddress } from './lib';
 import { zcore, zecUsd, swapQuote, swapStatus, chainTip, compactBlocks, SWAPS, type SwapMethod } from './providers';
 
-export const CONFIRMATIONS = 3;
+export const CONFIRMATIONS = 10;     // about 4 minutes at 25-second blocks
 const QUOTE_TTL = 15 * 60;        // seconds a converted rate is held
 const GRACE = 15 * 60;            // block time allowed past a deadline
 const SCAN_TAIL = 60 * 60;        // keep looking this long after expiry

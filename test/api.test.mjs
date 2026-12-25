@@ -96,7 +96,7 @@ test('ZEC with a viewing key: underpaid, topped up, confirmed, then key erased',
   s = (await call(`/payments/${p.id}`)).body;
   assert.equal(s.status, 'confirming'); assert.equal(s.pending_zec, '0.05');
   assert.equal((await call(`/payments/${p.id}/quotes`, { method: 'zec' })).status, 409, 'no second payment while confirming');
-  chain.tip += 2; await tick(); await tick();
+  chain.tip += 9; await tick(); await tick();
   s = (await call(`/payments/${p.id}`)).body;
   assert.equal(s.status, 'paid'); assert.equal(s.settled_by, 'viewing_key'); assert.equal(s.received_zec, '0.05'); assert.equal(s.overpaid, false);
   assert.equal(s.transactions.length, 2);
@@ -112,7 +112,7 @@ test('ZEC: overpayment, reorg and late payment', async () => {
   await tick();
   const st = async (id) => (await call(`/payments/${id}`)).body;
   assert.equal((await st(reorg)).status, 'confirming');
-  chain.blocks.delete(orphan); chain.tip += 3; await tick();
+  chain.blocks.delete(orphan); chain.tip += 9; await tick();
   assert.equal((await st(reorg)).status, 'open', 'orphaned payment is not credited');
   const o = await st(over); assert.equal(o.status, 'paid'); assert.equal(o.overpaid, true);
   assert.equal((await st(late)).status, 'review');
