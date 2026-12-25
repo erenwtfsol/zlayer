@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create a payment | zlayer</title>
+<meta name="description" content="Create a shareable payment link that settles to your shielded Zcash address.">
+<meta name="theme-color" content="#131312">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/create.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l11 5.5L16 16 5 10.5z" fill="#e2b54d"/><path d="M5 16l11 5.500L27 16M5 21.5L16 27l11-5.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/></svg>zlayer</a>
+<nav aria-label="Main"><a href="/create" aria-current="page">Create</a><a href="/docs">Docs</a></nav></div></header>
+<main id="main">
+
+<div class="wrap page narrow">
+  <h1 id="title">Create a payment</h1><p id="sub">You get a link to send to your customer. No account needed.</p>
+  <form id="form" novalidate>
+    <div class="field"><label for="amount">Amount</label><div class="amt"><input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="25.00" maxlength="22">
+      <div class="seg" role="radiogroup" aria-label="Currency"><label><input type="radio" name="currency" value="USD" checked><span>USD</span></label><label><input type="radio" name="currency" value="ZEC"><span>ZEC</span></label></div></div>
+      <span class="hint" id="amount-hint">Converted to ZEC at the live rate when the customer pays.</span></div>
+    <div class="field"><label for="address">Your shielded Zcash address</label><textarea id="address" class="mono" rows="3" spellcheck="false" autocomplete="off" placeholder="u1…"></textarea><span class="hint" id="address-hint" aria-live="polite">Starts with u1 or zs1. To take SOL and USDC, use a u1 address.</span></div>
+    <div class="field"><label for="description">Description <span class="dim">(optional)</span></label><input id="description" type="text" maxlength="140" placeholder="Order 1042"><span class="hint">Shown to the customer.</span></div>
+    <div class="field"><label for="expires">Link expires after</label><select id="expires"><option value="3600">1 hour</option><option value="86400" selected>24 hours</option><option value="604800">7 days</option></select></div>
+    <details><summary>Detect ZEC payments automatically</summary><div class="stack">
+      <p class="small dim">Without a viewing key, you confirm ZEC payments yourself. SOL and USDC are always detected automatically.</p>
+      <div class="field"><label for="key">Unified viewing key</label><textarea id="key" class="mono" rows="3" spellcheck="false" autocomplete="off" placeholder="uivk1… or uview1…"></textarea><span class="hint" id="key-hint" aria-live="polite">Your browser reduces it to an incoming-only key first. A full viewing key never leaves this page.</span></div>
+      <p class="note">An incoming key shows every payment that this Zcash account receives. Use a separate account for zlayer. We store the key encrypted and erase it when the payment closes. Never paste a seed phrase.</p>
+    </div></details>
+    <div class="error" id="error" role="alert" hidden></div>
+    <div><button class="btn" id="submit">Generate payment link</button></div>
+  </form>
+  <section id="done" class="card stack" hidden>
+    <div class="row"><span class="total" id="done-amount"></span><span class="tag" id="done-net" hidden>Testnet</span></div>
+    <div class="field"><span class="lbl">Payment link for your customer</span><div class="copy"><output id="link"></output><button class="btn" data-copy="link">Copy</button></div></div>
+    <div class="row"><button class="btn alt" id="share">Share</button><a class="btn alt" id="open" target="_blank" rel="noopener">Open checkout</a></div>
+    <div class="field"><span class="lbl">Your private manage link</span><div class="copy"><output id="manage"></output><button class="btn alt" data-copy="manage">Copy</button></div><span class="hint">Save this now. It is the only way to confirm or cancel the payment, and we can’t recover it.</span></div>
+    <div><a href="/create">Create another payment</a></div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap"><span>zlayer. Privacy is the settlement layer.</span><a href="/docs#limits">What stays public</a><a href="/docs#data">Data we keep</a><span>$ZLAYER</span></div></footer>
+</body>
+</html>

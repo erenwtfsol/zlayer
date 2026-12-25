@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zlayer",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/pay/*", "/manage/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "zlayer", "database_id": "3af73314-9a0c-4ff8-a5a5-4badbdc3ea66", "migrations_dir": "migrations" }],
+  "ratelimits": [
+    { "name": "RL_WRITE", "namespace_id": "7301", "simple": { "limit": 20, "period": 60 } },
+    { "name": "RL_READ", "namespace_id": "7302", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "triggers": { "crons": ["* * * * *"] },
+  // Request logs would record payment links, so only the Worker's own messages are kept.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "vars": {
+    "ONECLICK_URL": "https://1click.chaindefuser.com",
+    "COINBASE_URL": "https://api.coinbase.com",
+    "CHAIN_MAIN_URL": "https://api.zecblock.com",
+    "CHAIN_TEST_URL": "https://api.testnet.zecblock.com"
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout | zlayer</title>
+<meta name="description" content="Pay this request.">
+<meta name="theme-color" content="#131312"><meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/pay.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l11 5.5L16 16 5 10.5z" fill="#e2b54d"/><path d="M5 16l11 5.500L27 16M5 21.5L16 27l11-5.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/></svg>zlayer</a>
+<nav aria-label="Main"><a href="/create">Create</a><a href="/docs">Docs</a></nav></div></header>
+<main id="main">
+
+<div class="wrap page narrow">
+  <div class="error" id="fatal" role="alert" hidden></div>
+  <div id="view" class="stack" hidden>
+    <div><div class="row"><span class="total" id="amount"></span><span class="tag" id="net" hidden>Testnet. No real value.</span></div><p class="dim" id="description"></p></div>
+    <div class="card status" aria-live="polite"><span class="dot" id="dot"></span><div><b id="state"></b><p class="dim small" id="detail"></p></div></div>
+    <form id="choose" class="card stack" novalidate hidden>
+      <fieldset class="choices"><legend class="lbl">Pay with</legend><div id="methods" class="choices"></div></fieldset>
+      <div class="field" id="refund-field" hidden><label for="refund">Your <span id="refund-chain"></span> address for refunds</label><input id="refund" class="mono" type="text" spellcheck="false" autocomplete="off"><span class="hint">If the swap can’t complete, or you send too much, NEAR Intents returns the money here. Don’t use an exchange deposit address.</span></div>
+      <p class="note" id="privacy"></p>
+      <div class="error" id="error" role="alert" hidden></div>
+      <div><button class="btn" id="continue">Show payment details</button></div>
+    </form>
+    <section id="quote" class="card stack" hidden>
+      <div class="payq"><div class="qr" id="qr" role="img" aria-label="Payment QR code"></div>
+        <div class="stack"><div class="field"><span class="lbl">Send exactly <span id="q-unit"></span></span><div class="copy"><output id="q-amount"></output><button class="btn alt" data-copy="q-amount">Copy</button></div></div>
+        <div class="field"><span class="lbl">To this <span id="q-chain"></span> address</span><div class="copy"><output id="q-address"></output><button class="btn alt" data-copy="q-address">Copy</button></div></div></div></div>
+      <p class="hint" id="q-info"></p>
+      <div class="row"><a class="btn" id="wallet">Open in wallet</a><button class="btn alt" id="sent" hidden>I’ve sent it</button><button class="btn alt" id="change">Change method</button></div>
+    </section>
+    <section id="receipt" class="card stack" hidden><h2>Receipt</h2><dl class="kv" id="receipt-rows"></dl><p class="hint" id="receipt-note"></p><div class="noprint"><button class="btn alt" id="print">Print or save receipt</button></div></section>
+    <p class="small dim noprint">The merchant is paid directly. zlayer does not hold funds, verify who the merchant is, or issue refunds.</p>
+  </div>
+</div>
+</main>
+<footer><div class="wrap"><span>zlayer. Privacy is the settlement layer.</span><a href="/docs#limits">What stays public</a><a href="/docs#data">Data we keep</a><span>$ZLAYER</span></div></footer>
+</body>
+</html>

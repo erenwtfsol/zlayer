@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API documentation | zlayer</title>
+<meta name="description" content="Create and verify payments that settle in shielded ZEC.">
+<meta name="theme-color" content="#131312">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l11 5.5L16 16 5 10.5z" fill="#e2b54d"/><path d="M5 16l11 5.500L27 16M5 21.5L16 27l11-5.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/></svg>zlayer</a>
+<nav aria-label="Main"><a href="/create">Create</a><a href="/docs" aria-current="page">Docs</a></nav></div></header>
+<main id="main">
+<div class="wrap docs">
+<aside aria-label="On this page"><a href="#start">Quickstart</a><a href="#auth">Authentication</a><a href="#create">Create a payment</a><a href="#read">Read a payment</a><a href="#status">Statuses</a><a href="#quotes">Custom checkout</a><a href="#merchant">Merchant actions</a><a href="#other">Other endpoints</a><a href="#errors">Errors and limits</a><a href="#testnet">Testnet</a><a href="#verify">Verification</a><a href="#limits">What stays public</a><a href="#data">Data we keep</a></aside>
+<article>
+<h1>API documentation</h1>
+<p class="dim">Base URL: <code>https://zlayer.eberg81204.workers.dev/api/v1</code>. Requests and responses are JSON. Amounts are decimal strings. Times are Unix seconds.</p>
+<h2 id="start">Quickstart</h2>
+<pre><code>const BASE = 'https://zlayer.eberg81204.workers.dev/api/v1';
+
+// 1. Create the payment on your server
+const payment = await fetch(`${BASE}/payments`, {
+  method: 'POST',
+  headers: {
+    'content-type': 'application/json',
+    'idempotency-key': 'order-1042-3f9c1b7e',
+  },
+  body: JSON.stringify({
+    amount: '25.00',
+    currency: 'USD',
+    address: process.env.ZCASH_ADDRESS,
+    viewing_key: process.env.ZCASH_UIVK, // optional
+    reference: 'order-1042',
+  }),
+}).then((r) =&gt; r.json());
+
+// 2. Store payment.id and payment.manage_token, then redirect to payment.url
+
+// 3. Before you fulfil the order, read the status from your server
+const { status, settled_by } = await fetch(`${BASE}/payments/${payment.id}`)
+  .then((r) =&gt; r.json());
+if (status === 'paid') { /* fulfil once */ }</code></pre>
+<p>Poll every 5 to 15 seconds while the customer is at checkout. There are no webhooks yet. Never trust a status that the customer’s browser sends you.</p>
+<h2 id="auth">Authentication</h2>
+<p>Creating and reading payments needs no account or key. A payment ID is random and unguessable, and anyone who has it can read the payment.</p>
+<p>Merchant actions need the <code>manage_token</code> from the create response, sent as <code>Authorization: Bearer &lt;manage_token&gt;</code>. Keep it on your server. It can’t be reissued.</p>
+<h2 id="create">Create a payment</h2>
+<p><code>POST /payments</code></p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>amount</code></td><td>Yes</td><td>Decimal string. USD allows 2 decimals, from 0.01 to 100000. ZEC allows 8 decimals, from 0.00001 to 1000.</td></tr>
+<tr><td><code>currency</code></td><td>Yes</td><td><code>USD</code> or <code>ZEC</code>.</td></tr>
+<tr><td><code>address</code></td><td>Yes</td><td>Shielded address, <code>u1…</code> or <code>zs1…</code>. Transparent addresses are rejected. SOL and USDC need a unified address with an Orchard receiver.</td></tr>
+<tr><td><code>viewing_key</code></td><td>No</td><td>Unified <em>incoming</em> viewing key (<code>uivk1…</code>) for the same account. Turns on automatic ZEC detection. Full viewing keys are rejected.</td></tr>
+<tr><td><code>description</code></td><td>No</td><td>Up to 140 characters. Shown to the customer.</td></tr>
+<tr><td><code>reference</code></td><td>No</td><td>Up to 64 characters for your own order ID. Visible to anyone with the payment ID.</td></tr>
+<tr><td><code>expires_in</code></td><td>No</td><td>Seconds, from 900 to 604800. Default 86400.</td></tr>
+</tbody></table></div>
+<p>Send an <code>Idempotency-Key</code> header of 16 to 128 characters to make retries safe. The same key with the same body returns the same payment.</p>
+<p>The response is the payment object plus <code>url</code>, <code>manage_url</code> and <code>manage_token</code>.</p>
+<h2 id="read">Read a payment</h2>
+<p><code>GET /payments/:id</code></p>
+<pre><code>{
+  "id": "…",
+  "network": "mainnet",
+  "status": "paid",
+  "amount": "25",
+  "currency": "USD",
+  "verification": "viewing_key",
+  "methods": ["zec", "sol", "usdc-sol", "usdc-base"],
+  "due_zec": "0.03539425",
+  "received_zec": "0.03539425",
+  "pending_zec": "0",
+  "remaining_zec": null,
+  "overpaid": false,
+  "settled_by": "viewing_key",
+  "transactions": [{ "chain": "Zcash", "kind": "payment", "hash": "…" }],
+  "expires_at": 1798250000,
+  "paid_at": 1798164000
+}</code></pre>
+<p><code>settled_by</code> says who established that the money arrived: <code>viewing_key</code> (zlayer decrypted it), <code>near_intents</code> (reported by the settlement service) or <code>merchant</code> (you confirmed it).</p>
+<h2 id="status">Statuses</h2>
+<div class="scroll"><table><tbody>
+<tr><td><code>open</code></td><td>Nothing received yet.</td></tr>
+<tr><td><code>processing</code></td><td>A SOL or USDC deposit arrived and the swap is running.</td></tr>
+<tr><td><code>confirming</code></td><td>The full ZEC amount is on chain with fewer than 3 confirmations.</td></tr>
+<tr><td><code>underpaid</code></td><td>Part of the ZEC arrived. The customer can send <code>remaining_zec</code> to the same address, or you can accept it.</td></tr>
+<tr><td><code>awaiting_merchant</code></td><td>The customer says they sent ZEC and there is no viewing key. Check your wallet and confirm.</td></tr>
+<tr><td><code>review</code></td><td>ZEC arrived after the quoted rate or the request expired, or a swap paid out too little. You decide whether to accept it.</td></tr>
+<tr><td><code>paid</code></td><td>Final. Check <code>overpaid</code> for ZEC payments. Refund any excess from your own wallet.</td></tr>
+<tr><td><code>expired</code></td><td>The request expired. It can still change if money sent earlier arrives.</td></tr>
+<tr><td><code>cancelled</code></td><td>You cancelled it.</td></tr>
+</tbody></table></div>
+<h2 id="quotes">Custom checkout</h2>
+<p>The hosted checkout uses this endpoint. You only need it to build your own payment screen.</p>
+<p><code>POST /payments/:id/quotes</code></p>
+<pre><code>{ "method": "usdc-sol", "refund_address": "customer's own Solana address" }</code></pre>
+<p>For <code>zec</code>, leave out <code>refund_address</code>. The response is the payment with a <code>quote</code> that has <code>send_amount</code>, <code>pay_to</code>, <code>payment_uri</code>, <code>qr_svg</code> and <code>expires_at</code>. Rates hold for up to 15 minutes. To read a quote again, call <code>GET /payments/:id?quote=:quote_id</code>.</p>
+<p>SOL and USDC quotes are for an exact ZEC payout. A deposit that is too small, or too late, is refunded by NEAR Intents. Any excess goes back to the refund address.</p>
+<p><code>POST /payments/:id/sent</code> records that the customer says they sent ZEC. It is a claim, not a verification.</p>
+<h2 id="merchant">Merchant actions</h2>
+<p>Both need the manage token.</p>
+<ul><li><code>POST /payments/:id/confirm</code> marks the payment as paid on your word.</li><li><code>POST /payments/:id/cancel</code> closes an unpaid payment.</li></ul>
+<h2 id="other">Other endpoints</h2>
+<ul><li><code>POST /addresses/validate</code> with <code>{"address": "…"}</code> checks an address and returns its shielded-only form.</li><li><code>GET /health</code> returns the live ZEC rate and the Zcash heights that zlayer can see. A <code>null</code> means that source is down.</li></ul>
+<h2 id="errors">Errors and limits</h2>
+<pre><code>{ "error": { "code": "invalid_address", "message": "…" } }</code></pre>
+<p>Limits per IP address are 20 writes and 120 reads a minute, with <code>429</code> above that. USD quotes return <code>503 rate_unavailable</code> when two price sources differ by more than 3%.</p>
+<h2 id="testnet">Testnet</h2>
+<p>Use a testnet address (<code>utest1…</code>) and, if you like, a testnet key (<code>uivktest1…</code>). The payment then runs on Zcash testnet with free coins. SOL and USDC are mainnet only, because NEAR Intents has no testnet.</p>
+<h2 id="verify">Verification</h2>
+<p>With a viewing key, zlayer derives a new Orchard address for each payment. Every minute it downloads compact Zcash blocks and tries to decrypt each Orchard and Ironwood output with the key. The note commitment is recomputed locally, so the data provider can’t alter an amount or recipient. It could withhold blocks, or make some up, because zlayer does not validate proof of work. For large amounts, check your own wallet too.</p>
+<p>Detection usually takes 1 to 3 minutes, then 3 confirmations. Zcash blocks arrive about every 75 seconds.</p>
+<p>The incoming key covers the whole Zcash account, since Zcash has no key for a single address. That is why we ask for a separate account, keep only the Orchard part, and erase it when the payment closes.</p>
+<h2 id="limits">What stays public</h2>
+<ul>
+<li><b>SOL and USDC payments:</b> the customer’s address, amount and time are public on Solana or Base.</li>
+<li><b>The swap:</b> NEAR Intents publishes the deposit, the ZEC amount and the payout address on NEAR. If you supply a viewing key, each swap gets a new payout address. Otherwise your own address is published, and repeated payments can be linked.</li>
+<li><b>Shielded ZEC payments:</b> sender, recipient and amount are encrypted. The time and the fee are not. A customer who pays from a transparent balance reveals their side.</li>
+<li><b>zlayer and its providers:</b> zlayer sees the payment details. NEAR Intents sees swap details. The Zcash data provider sees which block ranges zlayer reads, but not addresses or keys.</li>
+<li><b>Address reuse:</b> without a viewing key, every customer sees the same address.</li>
+</ul>
+<h2 id="data">Data we keep</h2>
+<ul>
+<li>Your address and incoming key are encrypted at rest. They are erased when the payment is paid or cancelled, and otherwise within about an hour of its expiry. An unconfirmed “I’ve sent it” payment without a viewing key keeps your address until you act on it, for up to 30 days.</li>
+<li>Paid records (amount, description, status, transaction IDs) are deleted after 30 days. Expired and cancelled records are deleted after 7 days.</li>
+<li>zlayer does not store IP addresses or refund addresses, and sets no cookies. Cloudflare hosts the service and handles connections. A refund address is passed to NEAR Intents.</li>
+<li>Database backups may hold deleted rows for up to 30 days.</li>
+</ul>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>zlayer. Privacy is the settlement layer.</span><a href="/docs#limits">What stays public</a><a href="/docs#data">Data we keep</a><span>$ZLAYER</span></div></footer>
+</body>
+</html>
