@@ -32,7 +32,7 @@ footer .wrap{display:flex;gap:10px 28px;flex-wrap:wrap}footer .wrap>:first-child
 /* landing */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:64px;padding-top:76px;padding-bottom:84px;align-items:center}
 .hero p.lead{font-size:1.14rem;color:var(--dim);margin:20px 0 30px;max-width:30em}
-.ca{display:grid;gap:7px;margin-top:30px;max-width:480px}.ca output{font-size:.77rem;align-content:center}
+.ca{display:grid;gap:7px;margin-top:30px;max-width:480px}.ca .copy output{font-size:.77rem;align-content:center}
 .flow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
 .flow-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
 .seg{display:inline-flex;border:1px solid var(--line2);border-radius:7px;padding:3px;gap:2px}
