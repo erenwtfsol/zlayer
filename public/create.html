@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Create a payment | zlayer</title>
+<title>Create a payment | Mailslot</title>
 <meta name="description" content="Create a shareable payment link that settles to your shielded Zcash address.">
-<meta name="theme-color" content="#131312">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=2">
-<script type="module" src="/create.js?v=2"></script>
+<meta name="theme-color" content="#d2e1eb">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=3">
+<script type="module" src="/create.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l11 5.5L16 16 5 10.5z" fill="#e2b54d"/><path d="M5 16l11 5.500L27 16M5 21.5L16 27l11-5.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/></svg>zlayer</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#c8281f"/><path d="M8 6h16v14H8z" fill="#fff"/><path d="M8 6l8 7 8-7" fill="none" stroke="#c8281f" stroke-width="1.8"/><path d="M4 18h24v5H4z" fill="#14233f"/></svg>Mailslot</a>
 <nav aria-label="Main"><a href="/create" aria-current="page">Create</a><a href="/docs">Docs</a></nav></div></header>
 <main id="main">
 
@@ -29,7 +29,7 @@
     <details><summary>Detect ZEC payments automatically</summary><div class="stack">
       <p class="small dim">Without a viewing key, you confirm ZEC payments yourself. SOL and USDC are always detected automatically.</p>
       <div class="field"><label for="key">Unified viewing key</label><textarea id="key" class="mono" rows="3" spellcheck="false" autocomplete="off" placeholder="uivk1… or uview1…"></textarea><span class="hint" id="key-hint" aria-live="polite">Your browser reduces it to an incoming-only key first. A full viewing key never leaves this page.</span></div>
-      <p class="note">An incoming key shows every payment that this Zcash account receives. Use a separate account for zlayer. We store the key encrypted and erase it when the payment closes. Never paste a seed phrase.</p>
+      <p class="note">An incoming key shows every payment that this Zcash account receives. Use a separate account for Mailslot. We store the key encrypted and erase it when the payment closes. Never paste a seed phrase.</p>
     </div></details>
     <div class="error" id="error" role="alert" hidden></div>
     <div><button class="btn" id="submit">Generate payment link</button></div>
@@ -43,6 +43,6 @@
   </section>
 </div>
 </main>
-<footer><div class="wrap"><span>zlayer. Privacy is the settlement layer.</span><a href="/docs#limits">What stays public</a><a href="/docs#data">Data we keep</a><span>$ZLAYER</span></div></footer>
+<footer><div class="wrap"><span>Mailslot, formerly zlayer</span><a href="/docs#limits">What stays public</a><a href="/docs#data">Data we keep</a></div></footer>
 </body>
 </html>

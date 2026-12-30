@@ -1,4 +1,4 @@
-//! Minimal Zcash primitives for zlayer, compiled to a dependency-free WASM ABI.
+//! Minimal Zcash primitives for Mailslot, compiled to a dependency-free WASM ABI.
 //!
 //! Every operation is a thin wrapper over the reference `orchard` and
 //! `zcash_address` crates. Nothing here can spend: no function accepts or

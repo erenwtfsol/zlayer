@@ -57,7 +57,7 @@ export async function swapQuote(env: Env, method: SwapMethod, zat: bigint, recip
         dry: false, swapType: 'EXACT_OUTPUT', depositMode: 'SIMPLE', slippageTolerance: 100,
         originAsset: s.asset, depositType: 'ORIGIN_CHAIN', destinationAsset: ZEC_ASSET, amount: zat.toString(),
         refundTo, refundType: 'ORIGIN_CHAIN', recipient, recipientType: 'DESTINATION_CHAIN',
-        deadline: new Date(Date.now() + 30 * 60_000).toISOString(), referral: 'zlayer',
+        deadline: new Date(Date.now() + 30 * 60_000).toISOString(), referral: 'mailslot',
       }),
     });
   } catch (e: any) {

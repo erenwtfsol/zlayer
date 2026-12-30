@@ -6,7 +6,7 @@ export async function api(path, { body, token, headers } = {}) {
       method: 'POST', body: JSON.stringify(body),
       headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}), ...headers },
     });
-  } catch { throw new Error('Could not reach zlayer. Check your connection and try again.'); }
+  } catch { throw new Error('Could not reach Mailslot. Check your connection and try again.'); }
   const j = await r.json().catch(() => null);
   if (!r.ok) throw Object.assign(new Error(j?.error?.message ?? 'Something went wrong. Try again.'), { status: r.status });
   return j;
@@ -38,9 +38,9 @@ export function txLink(t, testnet) {
   return a;
 }
 export const SETTLED = {
-  viewing_key: 'Verified by zlayer with the merchant’s incoming viewing key',
+  viewing_key: 'Verified by Mailslot with the merchant’s incoming viewing key',
   near_intents: 'Reported settled by NEAR Intents',
-  merchant: 'Confirmed by the merchant. zlayer did not verify it.',
+  merchant: 'Confirmed by the merchant. Mailslot did not verify it.',
 };
 // status -> [dot, title, payer text, merchant text]
 export const STATUS = {
@@ -54,3 +54,5 @@ export const STATUS = {
   expired: ['bad', 'This request has expired', 'Ask the merchant for a new link. Don’t send money to an old address.', 'It was not paid in time.'],
   cancelled: ['bad', 'This request was cancelled', 'Don’t send money. Ask the merchant for a new link.', 'You cancelled this payment.'],
 };
+// Code samples use whichever address the site is opened on.
+document.querySelectorAll('[data-origin]').forEach((e) => (e.textContent = location.origin));

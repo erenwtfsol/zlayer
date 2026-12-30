@@ -269,7 +269,7 @@ export async function act(env: Env, p: Payment, action: 'sent' | 'confirm' | 'ca
 
 // ---- views ----
 const qrText = (p: Payment, q: Quote, amount: string): string => {
-  if (q.method === 'zec') return `zcash:${q.pay_to}?amount=${amount}&memo=${b64url(new TextEncoder().encode('zlayer ' + p.id))}`;
+  if (q.method === 'zec') return `zcash:${q.pay_to}?amount=${amount}&memo=${b64url(new TextEncoder().encode('mailslot ' + p.id))}`;
   if (q.method === 'sol') return `solana:${q.pay_to}?amount=${amount}`;
   if (q.method === 'usdc-sol') return `solana:${q.pay_to}?amount=${amount}&spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`;
   return `ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=${q.pay_to}&uint256=${parseUnits(amount, 6)}`;

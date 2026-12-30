@@ -46,7 +46,7 @@ async function subkey(env: Env, use: 'seal' | 'mac'): Promise<CryptoKey> {
   const raw = env.DATA_KEY ? unb64(env.DATA_KEY) : new Uint8Array();
   if (raw.length !== 32) throw new Error('DATA_KEY must be 32 bytes, base64 encoded');
   const base = await crypto.subtle.importKey('raw', raw, 'HKDF', false, ['deriveKey']);
-  const kdf = { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(), info: utf8('zlayer/' + use) };
+  const kdf = { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(), info: utf8('mailslot/' + use) };
   return use === 'seal'
     ? crypto.subtle.deriveKey(kdf, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])
     : crypto.subtle.deriveKey(kdf, base, { name: 'HMAC', hash: 'SHA-256', length: 256 }, false, ['sign', 'verify']);

@@ -1,19 +1,18 @@
-import './common.js'; // copy buttons
-const FLOW = {
-  zec: [['Customer’s Zcash wallet', 'Pays from a shielded balance. Sender and amount are encrypted.'], ['No swap', 'ZEC goes straight to the merchant.'], ['Merchant’s shielded wallet', 'Recipient and amount are encrypted.']],
-  sol: [['Solana', 'Public: the customer’s address, the amount and the time.'], ['NEAR Intents', 'Public: the swap from SOL to ZEC and the payout address.'], ['Merchant’s shielded wallet', 'Encrypted from here on. The balance and later spending are private.']],
-  usdc: [['Solana or Base', 'Public: the customer’s address, the amount and the time.'], ['NEAR Intents', 'Public: the swap from USDC to ZEC and the payout address.'], ['Merchant’s shielded wallet', 'Encrypted from here on. The balance and later spending are private.']],
+import './common.js?v=3'; // copy buttons and code samples
+const $ = (id) => document.getElementById(id);
+const WAY = {
+  zec: ['On the way: a sealed letter', 'Nobody can read it, as long as the customer pays from a shielded balance.'],
+  sol: ['On the way: a postcard', 'Anyone can read the customer’s address, the amount, and the swap to ZEC.', '0.42 SOL', 'On Solana'],
+  usdc: ['On the way: a postcard', 'Anyone can read the customer’s address, the amount, and the swap to ZEC.', '25.00 USDC', 'On Solana or Base'],
 };
-const el = (id) => document.getElementById(id);
 function show(k) {
   document.querySelectorAll('[data-flow]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.flow === k)));
-  FLOW[k].forEach(([t, d], i) => { const li = el('s' + (i + 1)); li.children[0].textContent = t; li.children[1].textContent = d; });
-  const direct = k === 'zec';
-  el('p1').classList.toggle('enc', direct);
-  el('p2').classList.toggle('off', direct); el('s2').classList.toggle('off', direct);
-  const c = el('coin');
-  c.classList.remove('go'); c.getBoundingClientRect();
-  c.classList.toggle('direct', direct); c.classList.add('go');
+  const [t, d, amount, net] = WAY[k];
+  $('way-t').textContent = t; $('way-d').textContent = d;
+  $('sealed').toggleAttribute('hidden', !!amount); $('open').toggleAttribute('hidden', !amount);
+  if (amount) { $('p-amt').textContent = amount; $('p-net').textContent = net; }
+  const c = $('item').classList;
+  c.remove('post'); $('item').getBoundingClientRect(); c.add('post');
 }
 document.querySelectorAll('[data-flow]').forEach((b) => b.addEventListener('click', () => show(b.dataset.flow)));
-show('usdc');
+show('zec');

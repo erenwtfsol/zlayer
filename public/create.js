@@ -1,5 +1,5 @@
-import { $, api, money, showError } from './common.js';
-import { bind } from './zcore.js';
+import { $, api, money, showError } from './common.js?v=3';
+import { bind } from './zcore.js?v=3';
 
 let core;
 const zcore = () => (core ??= WebAssembly.instantiateStreaming(fetch('/zcore.wasm')).then((r) => bind(r.instance)));

@@ -1,4 +1,4 @@
-import { $, api, money, rows, showError, SETTLED, STATUS, txLink, when } from './common.js';
+import { $, api, money, rows, showError, SETTLED, STATUS, txLink, when } from './common.js?v=3';
 
 const id = location.pathname.split('/')[2] ?? '';
 const NAMES = {
@@ -20,7 +20,7 @@ function pick() {
 }
 function render() {
   $('view').hidden = false;
-  document.title = `${money(p)} | zlayer`;
+  document.title = `${money(p)} | Mailslot`;
   $('amount').textContent = money(p); $('net').hidden = p.network === 'mainnet';
   $('description').textContent = p.description ?? '';
   let [dot, title, text] = STATUS[p.status];
@@ -68,8 +68,9 @@ function render() {
       ['ZEC received', p.settled_by === 'merchant' ? null : p.received_zec + ' ZEC'], ['Paid', when(p.paid_at)], ['Verification', SETTLED[p.settled_by]],
       ...p.transactions.map((t) => [`${t.chain} ${t.kind}`, txLink(t, p.network !== 'mainnet')]),
     ]);
+    $('mark-date').textContent = new Date(p.paid_at * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
     $('receipt-note').textContent = (p.overpaid ? 'More than the requested amount was sent. Ask the merchant to return the difference. ' : '')
-      + (p.network !== 'mainnet' ? 'Testnet payment with no real value. ' : '') + 'Save this receipt. zlayer deletes the payment record after 30 days.';
+      + (p.network !== 'mainnet' ? 'Testnet payment with no real value. ' : '') + 'Save this receipt. Mailslot deletes the payment record after 30 days.';
   }
 }
 async function poll() {

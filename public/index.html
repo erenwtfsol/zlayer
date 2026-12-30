@@ -3,61 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>zlayer: accept crypto, settle in shielded ZEC</title>
-<meta name="description" content="Payment links and an API that settle ZEC, SOL and USDC payments into your own shielded Zcash wallet.">
-<meta name="theme-color" content="#131312">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=2">
-<script type="module" src="/home.js?v=2"></script>
+<title>Mailslot: a slot in your door for money</title>
+<meta name="description" content="Get paid in ZEC, SOL or USDC with a link or an API. It lands in your own wallet as shielded ZEC.">
+<meta name="theme-color" content="#d2e1eb">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=3">
+<script type="module" src="/home.js?v=3"></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l11 5.5L16 16 5 10.5z" fill="#e2b54d"/><path d="M5 16l11 5.500L27 16M5 21.5L16 27l11-5.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/></svg>zlayer</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#c8281f"/><path d="M8 6h16v14H8z" fill="#fff"/><path d="M8 6l8 7 8-7" fill="none" stroke="#c8281f" stroke-width="1.8"/><path d="M4 18h24v5H4z" fill="#14233f"/></svg>Mailslot</a>
 <nav aria-label="Main"><a href="/create">Create</a><a href="/docs">Docs</a></nav></div></header>
 <main id="main">
-
-<section class="wrap hero">
-  <div>
-    <h1>Privacy is the settlement layer.</h1>
-    <p class="lead">Accept ZEC, SOL and USDC with a payment link or an API call. You receive ZEC in your own shielded wallet. zlayer never holds the money.</p>
+<section class="hero">
+  <div class="say">
+    <h1>A slot in your door for money.</h1>
+    <p class="lead">Share a link and get paid in ZEC, SOL or USDC. It lands in your own wallet as shielded ZEC. Mailslot never holds the money.</p>
     <div class="row"><a class="btn" href="/create">Create payment</a><a class="btn alt" href="/docs">Read the docs</a></div>
-    <div class="ca"><span class="hint">$ZLAYER token contract on Solana</span><div class="copy"><output id="ca">CpqJ7BSQxWnMV3KBPywTExd43cT8x1sjisRDdoiez1yr</output><button class="btn alt" type="button" data-copy="ca" aria-label="Copy contract address">Copy</button></div></div>
+    <div class="ca"><span class="hint">$ZLAYER token contract on Solana. Mailslot used to be called zlayer.</span><div class="copy"><output id="ca">CpqJ7BSQxWnMV3KBPywTExd43cT8x1sjisRDdoiez1yr</output><button class="btn alt" type="button" data-copy="ca" aria-label="Copy contract address">Copy</button></div></div>
   </div>
-  <div class="flow" aria-label="Payment flow">
-    <div class="flow-head"><span class="lbl">Customer pays with</span>
-      <div class="seg" role="group" aria-label="Payment currency"><button type="button" data-flow="zec" aria-pressed="false">ZEC</button><button type="button" data-flow="sol" aria-pressed="false">SOL</button><button type="button" data-flow="usdc" aria-pressed="true">USDC</button></div></div>
-    <div class="stage">
-      <svg viewBox="0 0 150 354" preserveAspectRatio="none" role="img" aria-label="Three layers. The payment moves from the payer’s chain, through settlement, into the shielded pool.">
-        <path class="plate" id="p1" d="M75 22l62 34-62 34-62-34z"/>
-        <path class="wire" d="M75 92v46M75 210v46"/>
-        <path class="plate" id="p2" d="M75 140l62 34-62 34-62-34z"/>
-        <path class="plate enc" id="p3" d="M75 258l62 34-62 34-62-34z"/>
-        <ellipse class="coin go" id="coin" cx="75" cy="56" rx="10" ry="5.500"/>
-      </svg>
-      <ol class="steps"><li id="s1"><b></b><span></span></li><li id="s2"><b></b><span></span></li><li id="s3"><b></b><span></span></li></ol>
-    </div>
+  <div class="door" aria-label="How a payment travels"><div>
+    <div class="pick"><span>Your customer pays with</span><div class="seg" role="group" aria-label="Payment currency"><button type="button" data-flow="zec" aria-pressed="true">ZEC</button><button type="button" data-flow="sol" aria-pressed="false">SOL</button><button type="button" data-flow="usdc" aria-pressed="false">USDC</button></div></div>
+    <svg class="slot" viewBox="0 0 500 330" role="img" aria-labelledby="slot-t"><title id="slot-t">Mail going into a mail slot</title>
+      <defs><clipPath id="above"><path d="M0 0h500v262H0z"/></clipPath></defs>
+      <path d="M36 226h428v72H36z" fill="#e6edf2"/><circle cx="50" cy="262" r="4.5" fill="#8fa3b3"/><circle cx="450" cy="262" r="4.5" fill="#8fa3b3"/><path d="M66 246h368v32H66z" fill="#14233f"/>
+      <g clip-path="url(#above)"><g class="item post" id="item">
+        <path d="M96 62h308v214H96z" fill="#fff"/>
+        <g id="sealed"><path d="M96 62l154 118L404 62" fill="none" stroke="#a9bfce" stroke-width="2.5"/><circle cx="250" cy="174" r="25" fill="#14233f"/><path d="M241 173v-7a9 9 0 0118 0v7M238 173h24v15h-24z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+        <g id="open" hidden><text x="118" y="112" font-size="29" font-weight="750" id="p-amt"></text><text x="118" y="146" font-size="17">From 7xKX…gAsU</text><text x="118" y="171" font-size="17" id="p-net"></text><text x="118" y="196" font-size="17">Swapped on NEAR</text><path d="M338 82h46v56h-46z" fill="none" stroke="#c8281f" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M346 90h30v40h-30z" fill="#c8281f"/></g>
+      </g></g>
+      <path d="M66 262h368v16H66z" fill="#14233f"/>
+    </svg>
+    <dl><div><dt id="way-t"></dt><dd id="way-d"></dd></div><div><dt>Through the slot</dt><dd>It’s encrypted in your wallet. Nobody can look up your balance or what you spend next.</dd></div></dl>
+  </div></div>
+</section>
+<section class="wrap sec">
+  <h2>Some mail is sealed. Some is a postcard.</h2><p>What stays private depends on what your customer pays with, so here is exactly who sees what.</p>
+  <div class="mail">
+    <div class="sealed"><h3>ZEC is a sealed letter</h3><p>If the customer pays from a shielded balance, the sender, the amount and the recipient are all encrypted from end to end.</p></div>
+    <div class="card2"><h3>SOL and USDC are postcards</h3><p>The payment is public on Solana or Base. The swap to ZEC is public on NEAR, including the amount and the payout address. What happens in your wallet after that is private.</p></div>
   </div>
 </section>
-<section class="section"><div class="wrap split">
-  <div><h2>What shielded settlement does</h2><p>The payout to you is an encrypted Zcash output. It hides the recipient and the amount on the Zcash chain.</p></div>
-  <div class="defs">
-    <div><h3>It protects your wallet</h3><p>Nobody can look up your shielded balance, your other customers, or your later spending on the blockchain.</p></div>
-    <div><h3>It does not hide the customer’s side</h3><p>A SOL or USDC payment stays visible on Solana or Base. The swap is public on NEAR, including the ZEC amount and the payout address. Only a shielded ZEC payment is private from end to end.</p></div>
-    <div><h3>It keeps you in control</h3><p>You give a receiving address. zlayer never asks for a seed phrase or a spending key, and removes any transparent receiver from your address before use.</p></div>
-  </div>
-</div></section>
-<section class="section"><div class="wrap split">
-  <div><h2>How a payment is verified</h2><p>A shielded payment can’t be checked on a block explorer. zlayer uses one of three sources, and every receipt names the one it used.</p></div>
-  <div class="defs">
-    <div><h3>ZEC with an incoming viewing key</h3><p>zlayer makes a one-time address for the payment and decrypts new Zcash outputs to find it. The key can see incoming payments but can’t spend. It is erased when the payment closes.</p></div>
-    <div><h3>ZEC without a key</h3><p>You check your own wallet and confirm the payment yourself. The receipt says that the merchant confirmed it.</p></div>
-    <div><h3>SOL and USDC</h3><p>NEAR Intents converts the payment and reports when ZEC was sent to your shielded address. If a swap can’t complete, it refunds the customer.</p></div>
-  </div>
-</div></section>
-<section class="section"><div class="wrap split">
-  <div><h2>One request to integrate</h2><p>No account and no API key. Create a payment, send the customer to its URL, then read its status.</p><p><a href="/docs">API reference</a></p></div>
-  <pre><code>curl -X POST https://zlayer.fun/api/v1/payments \
+<section class="wrap sec">
+  <h2>How you know it arrived</h2><p>A shielded payment can’t be checked on a block explorer. Every receipt says who confirmed it.</p>
+  <div class="scroll"><table><thead><tr><th>Payment</th><th>Who confirms it</th><th>What you give Mailslot</th></tr></thead><tbody>
+    <tr><td>ZEC, automatic</td><td>Mailslot makes a one-time address and finds the payment by decrypting new Zcash outputs.</td><td>Your address and an incoming viewing key. It can’t spend, and it’s erased when the payment closes.</td></tr>
+    <tr><td>ZEC, manual</td><td>You check your wallet and confirm the payment yourself.</td><td>Your address.</td></tr>
+    <tr><td>SOL and USDC</td><td>NEAR Intents reports when it has sent the ZEC. If a swap can’t complete, it refunds the customer.</td><td>Your address.</td></tr>
+  </tbody></table></div>
+  <p class="dim small">Mailslot never asks for a seed phrase or a spending key. It removes any transparent receiver from your address before using it.</p>
+</section>
+<section class="dark"><div class="wrap split">
+  <div><h2>Add a slot to your own site</h2><p>One request creates a payment. Send your customer to its URL, then read the status. No account or API key.</p><p><a href="/docs">Read the API reference</a></p></div>
+  <pre><code>curl -X POST <span data-origin>https://zlayer.fun</span>/api/v1/payments \
   -H "content-type: application/json" \
   -d '{
     "amount": "25.00",
@@ -66,14 +65,11 @@
     "description": "Order 1042"
   }'</code></pre>
 </div></section>
-<section class="section"><div class="wrap split">
-  <div><h2>Fees</h2><p>zlayer charges nothing. The customer sees the full amount to send before paying.</p></div>
-  <div class="scroll"><table><thead><tr><th>Payment</th><th>zlayer</th><th>Others</th></tr></thead><tbody>
-    <tr><td>ZEC</td><td>None</td><td>Zcash network fee, set by the customer’s wallet</td></tr>
-    <tr><td>SOL, USDC</td><td>None</td><td>NEAR Intents fee of about 0.25%, plus the swap spread and network fees. All are included in the quoted amount.</td></tr>
-  </tbody></table></div>
-</div></section>
+<section class="wrap sec split">
+  <div><h2>Postage</h2><p>Mailslot charges nothing. Your customer sees the full amount before they pay.</p></div>
+  <table><tbody><tr><td><b>ZEC</b></td><td>The Zcash network fee, set by the customer’s wallet.</td></tr><tr><td><b>SOL, USDC</b></td><td>A NEAR Intents fee of about 0.25%, plus the swap spread and network fees. All of it is included in the quoted amount.</td></tr></tbody></table>
+</section>
 </main>
-<footer><div class="wrap"><span>zlayer. Privacy is the settlement layer.</span><a href="/docs#limits">What stays public</a><a href="/docs#data">Data we keep</a><a href="https://solscan.io/token/CpqJ7BSQxWnMV3KBPywTExd43cT8x1sjisRDdoiez1yr" target="_blank" rel="noopener noreferrer">$ZLAYER</a></div></footer>
+<footer><div class="wrap"><span>Mailslot, formerly zlayer</span><a href="/docs#limits">What stays public</a><a href="/docs#data">Data we keep</a><a href="https://solscan.io/token/CpqJ7BSQxWnMV3KBPywTExd43cT8x1sjisRDdoiez1yr" target="_blank" rel="noopener noreferrer">$ZLAYER token</a></div></footer>
 </body>
 </html>

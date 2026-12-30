@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>API documentation | zlayer</title>
+<title>API documentation | Mailslot</title>
 <meta name="description" content="Create and verify payments that settle in shielded ZEC.">
-<meta name="theme-color" content="#131312">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=2">
+<meta name="theme-color" content="#d2e1eb">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=3">
 
+<script type="module" src="/common.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l11 5.5L16 16 5 10.5z" fill="#e2b54d"/><path d="M5 16l11 5.500L27 16M5 21.5L16 27l11-5.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/></svg>zlayer</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#c8281f"/><path d="M8 6h16v14H8z" fill="#fff"/><path d="M8 6l8 7 8-7" fill="none" stroke="#c8281f" stroke-width="1.8"/><path d="M4 18h24v5H4z" fill="#14233f"/></svg>Mailslot</a>
 <nav aria-label="Main"><a href="/create">Create</a><a href="/docs" aria-current="page">Docs</a></nav></div></header>
 <main id="main">
 <div class="wrap docs">
 <aside aria-label="On this page"><a href="#start">Quickstart</a><a href="#auth">Authentication</a><a href="#create">Create a payment</a><a href="#read">Read a payment</a><a href="#status">Statuses</a><a href="#quotes">Custom checkout</a><a href="#merchant">Merchant actions</a><a href="#other">Other endpoints</a><a href="#errors">Errors and limits</a><a href="#testnet">Testnet</a><a href="#verify">Verification</a><a href="#limits">What stays public</a><a href="#data">Data we keep</a></aside>
 <article>
 <h1>API documentation</h1>
-<p class="dim">Base URL: <code>https://zlayer.fun/api/v1</code>. Requests and responses are JSON. Amounts are decimal strings. Times are Unix seconds.</p>
+<p class="dim">Base URL: <code><span data-origin>https://zlayer.fun</span>/api/v1</code>. Requests and responses are JSON. Amounts are decimal strings. Times are Unix seconds.</p>
 <h2 id="start">Quickstart</h2>
-<pre><code>const BASE = 'https://zlayer.fun/api/v1';
+<pre><code>const BASE = '<span data-origin>https://zlayer.fun</span>/api/v1';
 
 // 1. Create the payment on your server
 const payment = await fetch(`${BASE}/payments`, {
@@ -83,7 +84,7 @@ if (status === 'paid') { /* fulfil once */ }</code></pre>
   "expires_at": 1798250000,
   "paid_at": 1798164000
 }</code></pre>
-<p><code>settled_by</code> says who established that the money arrived: <code>viewing_key</code> (zlayer decrypted it), <code>near_intents</code> (reported by the settlement service) or <code>merchant</code> (you confirmed it).</p>
+<p><code>settled_by</code> says who established that the money arrived: <code>viewing_key</code> (Mailslot decrypted it), <code>near_intents</code> (reported by the settlement service) or <code>merchant</code> (you confirmed it).</p>
 <h2 id="status">Statuses</h2>
 <div class="scroll"><table><tbody>
 <tr><td><code>open</code></td><td>Nothing received yet.</td></tr>
@@ -107,34 +108,34 @@ if (status === 'paid') { /* fulfil once */ }</code></pre>
 <p>Both need the manage token.</p>
 <ul><li><code>POST /payments/:id/confirm</code> marks the payment as paid on your word.</li><li><code>POST /payments/:id/cancel</code> closes an unpaid payment.</li></ul>
 <h2 id="other">Other endpoints</h2>
-<ul><li><code>POST /addresses/validate</code> with <code>{"address": "…"}</code> checks an address and returns its shielded-only form.</li><li><code>GET /health</code> returns the live ZEC rate and the Zcash heights that zlayer can see. A <code>null</code> means that source is down.</li></ul>
+<ul><li><code>POST /addresses/validate</code> with <code>{"address": "…"}</code> checks an address and returns its shielded-only form.</li><li><code>GET /health</code> returns the live ZEC rate and the Zcash heights that Mailslot can see. A <code>null</code> means that source is down.</li></ul>
 <h2 id="errors">Errors and limits</h2>
 <pre><code>{ "error": { "code": "invalid_address", "message": "…" } }</code></pre>
 <p>Limits per IP address are 20 writes and 120 reads a minute, with <code>429</code> above that. USD quotes return <code>503 rate_unavailable</code> when two price sources differ by more than 3%.</p>
 <h2 id="testnet">Testnet</h2>
 <p>Use a testnet address (<code>utest1…</code>) and, if you like, a testnet key (<code>uivktest1…</code>). The payment then runs on Zcash testnet with free coins. SOL and USDC are mainnet only, because NEAR Intents has no testnet.</p>
 <h2 id="verify">Verification</h2>
-<p>With a viewing key, zlayer derives a new Orchard address for each payment. Every minute it downloads compact Zcash blocks and tries to decrypt each Orchard and Ironwood output with the key. The note commitment is recomputed locally, so the data provider can’t alter an amount or recipient. It could withhold blocks, or make some up, because zlayer does not validate proof of work. For large amounts, check your own wallet too.</p>
-<p>Detection usually takes up to 2 minutes. zlayer then waits for 10 confirmations, about 4 minutes in total at one block every 25 seconds.</p>
+<p>With a viewing key, Mailslot derives a new Orchard address for each payment. Every minute it downloads compact Zcash blocks and tries to decrypt each Orchard and Ironwood output with the key. The note commitment is recomputed locally, so the data provider can’t alter an amount or recipient. It could withhold blocks, or make some up, because Mailslot does not validate proof of work. For large amounts, check your own wallet too.</p>
+<p>Detection usually takes up to 2 minutes. Mailslot then waits for 10 confirmations, about 4 minutes in total at one block every 25 seconds.</p>
 <p>The incoming key covers the whole Zcash account, since Zcash has no key for a single address. That is why we ask for a separate account, keep only the Orchard part, and erase it when the payment closes.</p>
 <h2 id="limits">What stays public</h2>
 <ul>
 <li><b>SOL and USDC payments:</b> the customer’s address, amount and time are public on Solana or Base.</li>
 <li><b>The swap:</b> NEAR Intents publishes the deposit, the ZEC amount and the payout address on NEAR. If you supply a viewing key, each swap gets a new payout address. Otherwise your own address is published, and repeated payments can be linked.</li>
 <li><b>Shielded ZEC payments:</b> sender, recipient and amount are encrypted. The time and the fee are not. A customer who pays from a transparent balance reveals their side.</li>
-<li><b>zlayer and its providers:</b> zlayer sees the payment details. NEAR Intents sees swap details. The Zcash data provider sees which block ranges zlayer reads, but not addresses or keys.</li>
+<li><b>Mailslot and its providers:</b> Mailslot sees the payment details. NEAR Intents sees swap details. The Zcash data provider sees which block ranges Mailslot reads, but not addresses or keys.</li>
 <li><b>Address reuse:</b> without a viewing key, every customer sees the same address.</li>
 </ul>
 <h2 id="data">Data we keep</h2>
 <ul>
 <li>Your address and incoming key are encrypted at rest. They are erased when the payment is paid or cancelled, and otherwise within about an hour of its expiry. An unconfirmed “I’ve sent it” payment without a viewing key keeps your address until you act on it, for up to 30 days.</li>
 <li>Paid records (amount, description, status, transaction IDs) are deleted after 30 days. Expired and cancelled records are deleted after 7 days.</li>
-<li>zlayer does not store IP addresses or refund addresses, and sets no cookies. Cloudflare hosts the service and handles connections. A refund address is passed to NEAR Intents.</li>
+<li>Mailslot does not store IP addresses or refund addresses, and sets no cookies. Cloudflare hosts the service and handles connections. A refund address is passed to NEAR Intents.</li>
 <li>Database backups may hold deleted rows for up to 30 days.</li>
 </ul>
 </article></div>
 
 </main>
-<footer><div class="wrap"><span>zlayer. Privacy is the settlement layer.</span><a href="/docs#limits">What stays public</a><a href="/docs#data">Data we keep</a><a href="https://solscan.io/token/CpqJ7BSQxWnMV3KBPywTExd43cT8x1sjisRDdoiez1yr" target="_blank" rel="noopener noreferrer">$ZLAYER</a></div></footer>
+<footer><div class="wrap"><span>Mailslot, formerly zlayer</span><a href="/docs#limits">What stays public</a><a href="/docs#data">Data we keep</a><a href="https://solscan.io/token/CpqJ7BSQxWnMV3KBPywTExd43cT8x1sjisRDdoiez1yr" target="_blank" rel="noopener noreferrer">$ZLAYER token</a></div></footer>
 </body>
 </html>
