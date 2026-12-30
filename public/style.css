@@ -34,7 +34,7 @@ footer a:hover{color:#fff}footer .wrap{display:flex;gap:10px 28px;flex-wrap:wrap
 .hero{display:grid;grid-template-columns:minmax(24px,1fr) minmax(0,500px) minmax(0,572px) minmax(24px,1fr);align-items:stretch}
 .hero>.say{grid-column:2;padding:64px 48px 72px 0;align-self:center}
 .lead{font-size:1.22rem;line-height:1.5;margin:24px 0 32px;max-width:29em}
-.door{grid-column:3/-1;background:var(--yellow);margin-top:-72px;position:relative;z-index:2;padding:40px 24px 44px 48px;display:flex;justify-content:center}
+.door{grid-column:3/-1;background:var(--yellow);margin-top:-72px;position:relative;z-index:2;padding:96px 24px 44px 48px;display:flex;justify-content:center}
 .door>div{width:100%;max-width:500px;display:grid;align-content:center;gap:4px}
 .pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pick>span{font-weight:600}
 .seg{display:inline-flex;border:2px solid var(--ink);border-radius:3px;background:#fff}
