@@ -1,4 +1,4 @@
-import { $, api, money, rows, showError, SETTLED, STATUS, txLink, when } from './common.js?v=4';
+import { $, api, money, rows, showError, SETTLED, STATUS, txLink, when } from './common.js?v=5';
 
 const id = location.pathname.split('/')[2] ?? '';
 const NAMES = {
