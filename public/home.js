@@ -1,3 +1,4 @@
+import './common.js'; // copy buttons
 const FLOW = {
   zec: [['Customer’s Zcash wallet', 'Pays from a shielded balance. Sender and amount are encrypted.'], ['No swap', 'ZEC goes straight to the merchant.'], ['Merchant’s shielded wallet', 'Recipient and amount are encrypted.']],
   sol: [['Solana', 'Public: the customer’s address, the amount and the time.'], ['NEAR Intents', 'Public: the swap from SOL to ZEC and the payout address.'], ['Merchant’s shielded wallet', 'Encrypted from here on. The balance and later spending are private.']],
