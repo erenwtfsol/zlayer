@@ -1,4 +1,4 @@
-import { $, api, money, rows, showError, SETTLED, STATUS, txLink, when } from './common.js?v=3';
+import { $, api, money, rows, showError, SETTLED, STATUS, txLink, when } from './common.js?v=4';
 
 const id = location.pathname.split('/')[2] ?? '', token = location.hash.slice(1);
 let p, pending;

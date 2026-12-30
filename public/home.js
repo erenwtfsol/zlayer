@@ -1,4 +1,4 @@
-import './common.js?v=3'; // copy buttons and code samples
+import './common.js?v=4'; // copy buttons and code samples
 const $ = (id) => document.getElementById(id);
 const WAY = {
   zec: ['On the way: a sealed letter', 'Nobody can read it, as long as the customer pays from a shielded balance.'],
